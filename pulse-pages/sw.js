@@ -1,10 +1,10 @@
-const key = "pulse-1798783612474";
+const key = "pulse-1798785351295";
 self.oninstall = (event) =>
   event.waitUntil(
     (async () => {
       const cache = await caches.open(key);
       await cache.addAll(
-        ["./","./180.png","./192.png","./512.png","./app.webmanifest","./index.html","./night.jpg","./assets/index-BHvGCFj4.js","./assets/index-BmkOVXnD.css"].map(
+        ["./","./app.webmanifest","./car-180.png","./car-192.png","./car-512.png","./index.html","./lada.jpg","./street-180.png","./street-192.png","./street-512.png","./yard.jpg","./assets/index-BIdNRSk8.js","./assets/index-CtP628XX.css"].map(
           (path) =>
             new Request(new URL(path, self.registration.scope), {
               cache: "reload",
