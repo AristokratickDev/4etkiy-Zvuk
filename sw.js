@@ -1,16 +1,19 @@
-const key = "pulse-1798825828623";
+const key = "pulse-1798827193275";
 self.oninstall = (event) =>
   event.waitUntil(
     (async () => {
       const cache = await caches.open(key);
-      await cache.addAll(
-        ["./","./app.webmanifest","./apple-touch-icon.png","./car-180.png","./car-192.png","./car-512.png","./crew.webp","./empty.webp","./index.html","./lada.jpg","./samara.webp","./side.webp","./street-180.png","./street-192.png","./street-512.png","./trees.webp","./yard.jpg","./assets/AbstractID3Parser-Bg47D5IG.js","./assets/AiffParser-BweHoedp.js","./assets/AsfParser-DWzuXY2y.js","./assets/DsdiffParser-DoIQmKyz.js","./assets/DsfParser-DFmb2dur.js","./assets/FlacParser--lJbkcRk.js","./assets/ID3v2Parser-Df-NnfGc.js","./assets/MP4Parser-ByuLhSfq.js","./assets/MatroskaParser-DhJi2But.js","./assets/MpegParser-CyZrqn1Q.js","./assets/MusepackParser-7BxTYS11.js","./assets/OggParser-Brb4dRMY.js","./assets/WavPackParser-BD-KnBgF.js","./assets/WaveParser-D9QzqXh9.js","./assets/index-BmTbQQku.js","./assets/index-DSU-bdcw.css","./music/22ac46a3282d.mp3","./music/3eeb73fdee82.mp3","./music/4e3e50ca7585.mp3","./music/6b250604f201.mp3","./music/6e84286d57bf.mp3","./music/772b473b0cb5.mp3","./music/7fe686435217.mp3","./music/8dcdd6ba1e3f.m4a","./music/9a1f9e0465de.mp3","./music/a56597a42016.mp3","./music/be512fc80f5c.mp3","./music/c5d6b637ef88.mp3","./music/d60fac665759.mp3","./music/e0d267efb5f8.mp3","./music/ef229cde8a5c.mp3"].map(
-          (path) =>
-            new Request(new URL(path, self.registration.scope), {
-              cache: "reload",
-            }),
-        ),
-      );
+      const files = ["./","./app-v61.webmanifest","./app.webmanifest","./apple-touch-icon-180x180.png","./apple-touch-icon.png","./car-180.png","./car-192.png","./car-512.png","./crew-v61.png","./crew.webp","./empty.webp","./index.html","./lada.jpg","./samara.webp","./side.webp","./street-180.png","./street-192.png","./street-512.png","./trees.webp","./yard.jpg","./zvuk-v61-180.png","./zvuk-v61-192.png","./zvuk-v61-512.png","./assets/AbstractID3Parser-BH4UQAi5.js","./assets/AiffParser-DlNSiQbw.js","./assets/AsfParser-KNUbPrXO.js","./assets/DsdiffParser-D0vMvc1z.js","./assets/DsfParser-BEhG5qm6.js","./assets/FlacParser-tfYqFjV-.js","./assets/ID3v2Parser-BLPhREL-.js","./assets/MP4Parser-CEmcLmn1.js","./assets/MatroskaParser-DlqVQRUi.js","./assets/MpegParser-BUSy_eJn.js","./assets/MusepackParser-0hV-gkJZ.js","./assets/OggParser-DzZsWXEo.js","./assets/WavPackParser-B7ftAxaV.js","./assets/WaveParser-D3Tzd5km.js","./assets/index-BFpXg5J0.js","./assets/index-DBQEOxGj.css","./music/22ac46a3282d.mp3","./music/3eeb73fdee82.mp3","./music/4e3e50ca7585.mp3","./music/6b250604f201.mp3","./music/6e84286d57bf.mp3","./music/772b473b0cb5.mp3","./music/7fe686435217.mp3","./music/8dcdd6ba1e3f.m4a","./music/9a1f9e0465de.mp3","./music/a56597a42016.mp3","./music/be512fc80f5c.mp3","./music/c5d6b637ef88.mp3","./music/d60fac665759.mp3","./music/e0d267efb5f8.mp3","./music/ef229cde8a5c.mp3"];
+      const music = files.filter(path=>path.startsWith("./music/"));
+      await cache.addAll(files.filter(path=>!music.includes(path)).map(path =>
+        new Request(new URL(path,self.registration.scope), {cache:"reload"})));
+      // Audio filenames are content hashes. Reuse intact files on upgrade.
+      for(const path of music){
+        const url = new URL(path,self.registration.scope).href;
+        const existing=await caches.match(url);
+        if(existing?.status===200) await cache.put(url,existing);
+        else await cache.add(url);
+      }
     })(),
   );
 self.onactivate = (event) =>
